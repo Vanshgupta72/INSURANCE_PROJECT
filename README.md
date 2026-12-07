@@ -4,7 +4,7 @@ An educational regression project that estimates medical insurance charges from 
 
 ## What the current script does
 
-- Loads `insurance.csv` from the repository directory.
+- Loads the complete `insurance.csv` dataset from the repository directory. Malformed CSV rows raise an error rather than being silently skipped.
 - Separates the `charges` target from the input features.
 - Creates a reproducible 80/20 train/test split.
 - Applies numerical imputation and scaling.
@@ -63,13 +63,24 @@ python MAIN.PY
 
 The script prints evaluation metrics and opens an actual-versus-predicted plot. The dataset path is resolved relative to `MAIN.PY`, so the command does not depend on a particular Windows folder structure.
 
+## Tests
+
+Install the project dependencies and pytest, then run:
+
+```bash
+python -m pip install pytest
+python -m pytest -q
+```
+
+The dataset tests check the expected schema, numeric data validity, and categorical values used by preprocessing. GitHub Actions also runs the full dataset-backed training script.
+
 ## Evaluation notes
 
 Metrics are calculated at runtime on the included dataset and depend on the current package versions and data. This README does not claim a fixed benchmark score. Record the output from your own run before quoting a result.
 
 ## Technology stack
 
-Python, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, and XGBoost.
+Python, Pandas, NumPy, Matplotlib, scikit-learn, and XGBoost.
 
 ## Limitations and responsible use
 
