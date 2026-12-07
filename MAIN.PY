@@ -1,18 +1,15 @@
 from pathlib import Path
-import warnings
 
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
-
-warnings.filterwarnings("ignore")
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 DATASET_PATH = PROJECT_ROOT / "insurance.csv"
 
-# Load the dataset from the repository directory rather than a machine-specific path.
-df = pd.read_csv(DATASET_PATH, on_bad_lines="skip")
+# Load the complete dataset. Malformed rows should raise an error instead of
+# being silently discarded and changing the training data.
+df = pd.read_csv(DATASET_PATH)
 
 # Separate features and target.
 X = df.drop(columns=["charges"])
