@@ -17,6 +17,22 @@ An educational regression project that estimates medical insurance charges from 
 
 Preprocessing is fitted inside the pipeline so each cross-validation fold fits its own transformations on that fold's training data.
 
+## Modeling workflow
+
+```mermaid
+flowchart TD
+    A[Insurance CSV] --> B[Validate columns and values]
+    B --> C[Separate charges target]
+    C --> D[Reproducible train / test split]
+    D --> E[Column-specific preprocessing]
+    E --> F[XGBoost regression pipeline]
+    F --> G[Holdout R2 and MAE]
+    F --> H[Five-fold cross-validation R2]
+    F --> I[Actual vs predicted visualization]
+```
+
+The target is the supplied dataset's insurance charges. Results are dataset-specific and should not be interpreted as individual medical or insurance advice.
+
 ## Dataset
 
 The repository includes `insurance.csv`. The expected fields are:
