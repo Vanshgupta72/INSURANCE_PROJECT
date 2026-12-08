@@ -1,5 +1,7 @@
 # Medical Insurance Cost Prediction — XGBoost
 
+[![CI](https://github.com/Vanshgupta72/INSURANCE_PROJECT/actions/workflows/python-ci.yml/badge.svg)](https://github.com/Vanshgupta72/INSURANCE_PROJECT/actions/workflows/python-ci.yml)
+
 An educational regression project that estimates medical insurance charges from demographic and policy-related features in the supplied CSV dataset.
 
 ## What the current script does
