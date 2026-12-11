@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import importlib.util
+from importlib.machinery import SourceFileLoader
 
 import numpy as np
 import pandas as pd
@@ -10,10 +11,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "insurance.csv"
 
-# MAIN.PY uses an uppercase extension, so load it explicitly by file path.
-SPEC = importlib.util.spec_from_file_location("insurance_main", ROOT / "MAIN.PY")
+# Python's default source loader does not recognize the uppercase .PY suffix.
+LOADER = SourceFileLoader("insurance_main", str(ROOT / "MAIN.PY"))
+SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 INSURANCE_MAIN = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(INSURANCE_MAIN)
+LOADER.exec_module(INSURANCE_MAIN)
 validate_dataset = INSURANCE_MAIN.validate_dataset
 
 EXPECTED_COLUMNS = {
