@@ -1,6 +1,6 @@
 from pathlib import Path
 
-import sys
+import importlib.util
 
 import numpy as np
 import pandas as pd
@@ -8,12 +8,13 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
-from MAIN import validate_dataset
-
-
 DATASET = ROOT / "insurance.csv"
+
+# MAIN.PY uses an uppercase extension, so load it explicitly by file path.
+SPEC = importlib.util.spec_from_file_location("insurance_main", ROOT / "MAIN.PY")
+INSURANCE_MAIN = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(INSURANCE_MAIN)
+validate_dataset = INSURANCE_MAIN.validate_dataset
 
 EXPECTED_COLUMNS = {
     "age",
