@@ -101,6 +101,8 @@ def test_validation_rejects_missing_and_unexpected_columns(valid_frame):
     ],
 )
 def test_validation_rejects_invalid_numeric_values(valid_frame, column, bad_value, message):
+    # Cast first so pandas accepts float/NaN/Infinity values in integer fixtures.
+    valid_frame[column] = valid_frame[column].astype(float)
     valid_frame.loc[0, column] = bad_value
     with pytest.raises(ValueError, match=message):
         validate_dataset(valid_frame)
